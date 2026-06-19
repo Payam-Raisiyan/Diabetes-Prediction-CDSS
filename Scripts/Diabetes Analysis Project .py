@@ -1,6 +1,6 @@
 
 # core libraries 
-
+import os
 import pandas as pd 
 import numpy as np 
 
@@ -57,7 +57,11 @@ plt.rcParams['font.size']=10
 
 #Loading the file in python
 
-df=pd.read_csv('D:/python projects/practice projects/Diabetes_Analysis/diabet.csv')
+script_dir = os.path.dirname(os.path.abspath(__file__))
+
+file_path = os.path.join(script_dir, '../data/raw/diabet.csv')
+
+df = pd.read_csv(file_path)
 df.columns=df.columns.str.strip()
 
 
